@@ -1,20 +1,78 @@
 # BarScout
 
-Find the bar you actually asked for, that is genuinely in demand, that is not
-manufacturing that demand — and that has a table tonight.
+**Find a great bar that actually has a table for you tonight.**
+
+You know the problem: every "best bars near you" list shows the same ten places,
+ranked by star ratings — and the good ones are booked out three weeks ahead.
+BarScout answers a different question:
+
+> *Which bar is genuinely in demand, matches the vibe I asked for, isn't faking
+> its hype — **and has a table in my window?***
 
 ```bash
 barscout search "quiet japanese whisky bar in the west village, friday around 8, \
                  two of us, somewhere we can actually talk" --explain
 ```
 
+It searches in plain language (English and Chinese out of the box), and explains
+every ranking decision it makes.
+
+---
+
+## Quick start (5 minutes, no API keys needed)
+
+```bash
+git clone https://github.com/Yvette-0508/BarScout && cd BarScout
+pip install -e ".[dev]"
+cp .env.example .env
+
+barscout init-db
+barscout seed --city nyc      # seeds 13 real NYC bars from the 50 Best list
+barscout search "dark, intimate, good cocktails" --explain
+```
+
+Then run `barscout doctor` — it tells you exactly what's working, what's dark,
+and which key unlocks what. The tool runs keyless so you can evaluate it, but
+**the real magic needs credentials** (see [Setting up for real](#setting-up-for-real)).
+
+---
+
+## What does it actually do?
+
+1. **Understands your request** — vibe ("quiet", "intimate"), occasion, area,
+   party size, date and time, in natural language.
+2. **Ranks bars on four separate axes** instead of one mushy score:
+
+   | Axis | Question it answers |
+   |---|---|
+   | 🎯 **Fit** | Is this the kind of place you asked for? |
+   | 🔥 **Heat** | Is it genuinely in demand right now? |
+   | 🛡️ **Trust** | Is that demand real, or bought? |
+   | 📅 **Availability** | Can you actually get in, in your window? |
+
+3. **Measures "hot" the honest way** — not by stars (cheap to buy, stale by
+   years), but by watching *how fast tables disappear* once released.
+4. **Spots the cancellation jackpot** — a venue that normally vanishes but has
+   a table *right now* lands at the top. That's usually somebody's cancelled
+   reservation, and it's exactly the result worth having.
+5. **Respects walk-in-only legends** — some of the best cocktail bars take no
+   reservations at all. They get their own lane ("get there early") instead of
+   being silently deleted.
+
+## Who is this for?
+
+- **You**, trying to plan a Friday night that isn't a compromise.
+- **Developers** interested in ranking systems, anti-astroturf detection, or
+  scarcity measurement — the whole scoring engine is tunable config, and the
+  tests run offline with no keys.
+
 > **Status: Phase 1.** Query parsing, the four-axis scoring engine, style
-> matching, authenticity checks, Google Places enrichment, photo analysis and the
-> availability snapshot loop are all implemented and tested. The reservation
-> adapters' endpoint shapes are **unverified reconstructions** — see
-> [Verifying a reservation adapter](#verifying-a-reservation-adapter). Scarcity
-> needs 2–4 weeks of polling before it means anything, so run `barscout poll` on
-> a schedule now and let the history accumulate. See [Roadmap](#roadmap).
+> matching, authenticity checks, Google Places enrichment, photo analysis and
+> the availability snapshot loop are all implemented and tested (131 tests).
+> The reservation adapters' endpoint shapes are **unverified reconstructions** —
+> see [Verifying a reservation adapter](#verifying-a-reservation-adapter).
+> Scarcity needs 2–4 weeks of polling before it means anything, so start
+> `barscout poll` on a schedule now. See [Roadmap](#roadmap).
 
 ---
 
@@ -29,7 +87,9 @@ The honest measure of "hot" is **how fast the tables disappear**. Nobody
 publishes that number, so BarScout measures it: it watches booking inventory
 over time and derives how quickly slots vanish once released.
 
-## The four axes
+## How it works
+
+### The four axes, kept separate
 
 A single blended score cannot answer *"did this rank high because it suits me,
 or because it is impossible to get into?"* — and those are different answers. So
@@ -228,7 +288,7 @@ with no booking history.
 ## Install
 
 ```bash
-git clone https://github.com/your-org/barscout && cd barscout
+git clone https://github.com/Yvette-0508/BarScout && cd BarScout
 pip install -e ".[dev]"
 cp .env.example .env
 
