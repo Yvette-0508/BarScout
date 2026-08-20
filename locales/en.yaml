@@ -1,0 +1,205 @@
+# English lexicon.
+#
+# Vocabulary lives in data, not in Python. `vibe.py` defines the *space* — which
+# axes exist and what their poles mean; these files define how *language* maps
+# into it. That split means adding a language is adding a file, and correcting a
+# cue word does not require touching the scoring engine.
+#
+# Locales are merged, so a query can mix languages freely.
+
+locale: en
+display_name: English
+
+# ---------------------------------------------------------------------------
+# Directional cues. Weak evidence — a single hit nudges an axis toward a pole.
+# ---------------------------------------------------------------------------
+axis_cues:
+  energy:
+    low: [quiet, calm, mellow, conversation, talk, chill, low key, laid back]
+    high: [loud, lively, buzzy, party, energetic, raucous, thumping]
+  intimacy:
+    low: [communal, group, friends, crowd, social, mingle]
+    high: [intimate, date, romantic, cosy, cozy, private, tucked away]
+  formality:
+    low: [dive, casual, unpretentious, no frills, scruffy]
+    high: [upscale, fancy, elegant, refined, dressy, high-end, smart]
+  craft:
+    low: [beer, shot, simple, straightforward, no nonsense]
+    high: [craft, cocktail, mixology, bartender, menu, bespoke]
+  novelty:
+    low: [classic, old school, institution, timeless, historic, storied]
+    high: [experimental, new, innovative, creative, avant, of the moment]
+  brightness:
+    low: [dark, dim, candlelit, moody, speakeasy, shadowy]
+    high: [bright, airy, sunny, daylight, luminous]
+  density:
+    low: [spacious, roomy, uncrowded, space, breathing room]
+    high: [packed, cramped, tight, elbow, heaving]
+  scene:
+    low: [neighborhood, neighbourhood, local, regulars, unassuming, under the radar]
+    high: [scene, see and be seen, trendy, hotspot, instagram, buzzy spot]
+  view:
+    low: [basement, no view, underground, windowless]
+    high: [view, skyline, rooftop, waterfront, panoramic, overlooking]
+
+# ---------------------------------------------------------------------------
+# Strong cues. Reliable because they describe a *consequence* rather than an
+# impression: "couldn't hear each other" is a measurement, "great vibes" is not.
+# Each maps to an absolute axis value, not a direction.
+# ---------------------------------------------------------------------------
+strong_cues:
+  energy:
+    "could not hear": 0.95
+    "couldn't hear": 0.95
+    "too loud": 0.90
+    "deafening": 1.00
+    "shouting": 0.90
+    "music was so loud": 0.95
+    "quiet enough to talk": 0.10
+    "easy to talk": 0.15
+    "conversation": 0.25
+    "peaceful": 0.10
+  density:
+    "packed": 0.90
+    "elbow to elbow": 0.95
+    "shoulder to shoulder": 0.95
+    "no room": 0.90
+    "crammed": 0.90
+    "plenty of space": 0.15
+    "never crowded": 0.10
+  intimacy:
+    "perfect for a date": 0.90
+    "romantic": 0.85
+    "tucked away": 0.80
+    "great for groups": 0.15
+    "big group": 0.10
+  formality:
+    "dress code": 0.85
+    "jacket": 0.80
+    "dive bar": 0.05
+    "no frills": 0.10
+    "unpretentious": 0.20
+  scene:
+    "tourist": 0.85
+    "instagram": 0.85
+    "hyped": 0.80
+    "influencer": 0.90
+    "hidden gem": 0.15
+    "locals": 0.15
+    "regulars": 0.10
+  craft:
+    "bartender knew": 0.85
+    "off menu": 0.85
+    "bespoke": 0.85
+    "well balanced": 0.75
+    "watered down": 0.15
+    "mediocre drinks": 0.10
+  brightness:
+    "pitch black": 0.05
+    "candlelit": 0.10
+    "dimly lit": 0.15
+    "sunlit": 0.90
+    "airy": 0.85
+  view:
+    "skyline": 0.90
+    "view of the": 0.85
+    "floor to ceiling windows": 0.80
+    "no windows": 0.05
+    "windowless": 0.05
+
+# ---------------------------------------------------------------------------
+# Categorical tag aliases.
+# ---------------------------------------------------------------------------
+tag_aliases:
+  cocktails: [cocktail, mixed drink]
+  natural_wine: [natural wine, natty]
+  wine: [wine bar, wine]
+  whisky: [whisky, whiskey]
+  japanese_whisky: [japanese whisky, japanese whiskey]
+  sake: [sake]
+  mezcal: [mezcal]
+  agave: [agave, tequila]
+  beer: [beer, brewery]
+  sherry: [sherry]
+  rooftop: [rooftop, roof]
+  patio: [patio, outdoor]
+  garden: [garden]
+  basement: [basement]
+  booths: [booth]
+  bar_seats: [bar seat, at the bar]
+  live_music: [live music, live jazz]
+  dj: [dj]
+  fireplace: [fireplace]
+  food_program: [food, snacks, eat]
+  late_night: [late night, after midnight]
+  walk_in_friendly: [walk in, walk-in, no reservation]
+  date: [date night, date]
+  group: [group, friends, birthday]
+  solo: [solo, alone]
+  business: [client, business, work drinks]
+  celebration: [celebrate, celebration, anniversary]
+  pre_dinner: [before dinner, pre-dinner, aperitivo]
+  post_dinner: [after dinner, nightcap]
+  no_phones: [no phones, no photos]
+
+# ---------------------------------------------------------------------------
+# Temporal and quantity vocabulary.
+# ---------------------------------------------------------------------------
+weekdays:
+  monday: [monday, mon]
+  tuesday: [tuesday, tue, tues]
+  wednesday: [wednesday, wed]
+  thursday: [thursday, thu, thurs]
+  friday: [friday, fri]
+  saturday: [saturday, sat]
+  sunday: [sunday, sun]
+
+relative_days:
+  today: [tonight, today]
+  tomorrow: [tomorrow, tomorrow night]
+
+party_words:
+  1: [solo, alone, myself, just me]
+  2: [two, couple, date]
+  3: [three]
+  4: [four]
+  5: [five]
+  6: [six]
+  8: [eight]
+
+# Marks a stated time as approximate, widening the search window.
+approximate_markers: [around, about, ish, roughly]
+
+# Suppresses the "evening by default" assumption for bar queries.
+daytime_markers: [am, morning, brunch, afternoon]
+
+cheap_markers: [cheap, affordable, budget, inexpensive]
+
+walkin_markers: [walk in, walk-in, no reservation, without a reservation]
+
+# ---------------------------------------------------------------------------
+# Language-specific regex fragments.
+#
+# These live here rather than in Python for the same reason the cue words do:
+# they are properties of a language, not of the parser. Party-size suffixes,
+# hour markers and sentence terminators all differ per language, and hardcoding
+# any of them in query.py would mean every new language needed a code change.
+# ---------------------------------------------------------------------------
+patterns:
+  # Capture group 1 must be the party size.
+  party_size:
+    - '\b(\d{1,2})\s*(?:people|person|guests|pax|of us)\b'
+    - '\bparty of\s+(\d{1,2})\b'
+  # Capture groups must be (month, day).
+  date_numeric:
+    - '\b(\d{1,2})/(\d{1,2})\b'
+  # Literal strings separating the two ends of a time range.
+  range_separators: ['-', 'to', '–', '~']
+  # Literal markers that make a bare number a clock time.
+  hour_markers: ['pm', 'am']
+  # Words that mark a following number as a clock time. English needs these
+  # because "friday at 9" carries no hour marker of its own, and treating a bare
+  # number as a time would misread "9 people" and "$9 cocktails".
+  clock_prefixes: ['at', 'from', 'starting']
+  am_markers: ['am']
+  sentence_terminators: '.!?'

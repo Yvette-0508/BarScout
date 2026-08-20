@@ -1,0 +1,155 @@
+# Scoring weights. Every number the ranker uses lives here — nothing is
+# hardcoded in Python.
+#
+# Usage:
+#   barscout search "..." --profile scarcity-first
+#   barscout search "..." --set compose.trust=1.2 --set heat.hard_share=0.9
+#   barscout weights show --profile vibe-first
+#
+# Profiles are *diffs over `default`*, deep-merged, so a profile only states
+# what it changes. Add your own freely; `barscout weights list` picks them up
+# with no code change.
+#
+# These defaults are starting points, not findings. Until `barscout backtest`
+# has run against your own data, treat them as priors — the whole reason they
+# are in a file is that the correct values are an empirical question, and the
+# answer differs by city and by what you personally mean by "hot".
+
+profiles:
+
+  # -----------------------------------------------------------------------
+  # default — balanced. Leans on fake-resistant signals; style still gates.
+  # -----------------------------------------------------------------------
+  default:
+
+    # Final composition. Geometric: score = fit^a * heat^b * trust^c.
+    # Multiplicative because these are conjunctive requirements — a bar that is
+    # scorching but wrong for the occasion is not a good answer. Raising an
+    # exponent makes that axis more able to veto; lowering it toward 0 makes the
+    # axis advisory.
+    compose:
+      fit: 1.00
+      heat: 1.00
+      trust: 0.60          # <1 so a mild authenticity doubt nudges, not vetoes
+      min_fit: 0.25        # hard floor: below this, do not show at all
+      min_trust: 0.30
+
+    # Demand. `hard_share` is the most consequential single number in the file:
+    # how much of heat comes from signals that are expensive to fake (scarcity,
+    # footfall) versus cheap ones (review velocity, press). Push it to 1.0 and
+    # the ranking becomes almost immune to review-buying, at the cost of going
+    # blind on venues with no booking history.
+    heat:
+      hard_share: 0.75
+      hard:
+        scarcity: 0.62
+        traffic: 0.38
+      soft:
+        momentum: 0.70
+        editorial: 0.30
+
+    # Scarcity sub-features. `drop_absorption` is the sharpest of the four but
+    # only exists once you sample around the release times in cities/*.yaml.
+    scarcity:
+      fill_rate: 0.30
+      slot_half_life: 0.28
+      lead_time: 0.22
+      drop_absorption: 0.20
+      capacity_normalize: true   # off => the ranking measures "smallest venue"
+
+    # Style matching.
+    fit:
+      tag_weight: 0.35
+      tolerance: 0.25            # bigger = looser style matching
+      unknown_axis_penalty: 0.15
+      residual_embedding_weight: 0.20
+
+    # Authenticity. Weights reflect how hard each signal is to fool.
+    trust:
+      floor: 0.35                # worst-case multiplier; never zero on inference
+      newness_damping: true      # keep on, or every new opening reads as fraud
+      features:
+        traffic_divergence: 0.26
+        review_burst: 0.20
+        throwaway_authors: 0.16
+        rating_hollowness: 0.14
+        text_homogeneity: 0.12
+        press_without_demand: 0.07
+        photo_staging: 0.05
+
+    # Quality gate, applied before ranking.
+    reputation:
+      prior_weight: 200          # Bayesian shrink strength
+      city_mean: 4.3
+      min_rating: 4.0
+      min_reviews: 50
+      award_bypasses_gate: true
+
+    # Cold start: how much history before scarcity is believed at full weight.
+    cold_start:
+      warming_after_days: 7
+      full_after_days: 28
+
+  # -----------------------------------------------------------------------
+  # scarcity-first — "I only care what's genuinely hard to get into."
+  # Maximum resistance to bought reputation. Goes blind on new venues.
+  # -----------------------------------------------------------------------
+  scarcity-first:
+    compose:
+      fit: 0.70
+      heat: 1.40
+    heat:
+      hard_share: 0.95
+      hard:
+        scarcity: 0.80
+        traffic: 0.20
+    scarcity:
+      drop_absorption: 0.35
+      slot_half_life: 0.35
+      fill_rate: 0.20
+      lead_time: 0.10
+
+  # -----------------------------------------------------------------------
+  # vibe-first — "get the room right, hot is a tiebreak."
+  # -----------------------------------------------------------------------
+  vibe-first:
+    compose:
+      fit: 1.80
+      heat: 0.60
+      min_fit: 0.45
+    fit:
+      tolerance: 0.18            # stricter: a near-miss on style is a miss
+      tag_weight: 0.45
+      unknown_axis_penalty: 0.25
+
+  # -----------------------------------------------------------------------
+  # trust-strict — "I don't want to be sold anything."
+  # Aggressive astroturf discounting. Will punish some honest new openings;
+  # that is the trade being made.
+  # -----------------------------------------------------------------------
+  trust-strict:
+    compose:
+      trust: 1.60
+      min_trust: 0.55
+    trust:
+      floor: 0.15
+      newness_damping: false
+    heat:
+      hard_share: 0.90
+
+  # -----------------------------------------------------------------------
+  # discovery — surface the good and overlooked rather than the impossible.
+  # Inverts the usual intent: penalises destination-scene venues, tolerates
+  # thin evidence, so quiet locals can place.
+  # -----------------------------------------------------------------------
+  discovery:
+    compose:
+      fit: 1.30
+      heat: 0.40
+      trust: 0.80
+      min_fit: 0.35
+    reputation:
+      min_reviews: 15
+      prior_weight: 60
+    fit:
+      unknown_axis_penalty: 0.05

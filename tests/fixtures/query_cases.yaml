@@ -1,0 +1,98 @@
+# Parametrised query-parsing cases.
+#
+# Test data for a multilingual parser is inherently multilingual, so it lives
+# here rather than inline in Python — same reasoning as locales/*.yaml. Keeps the
+# test module readable and lets a contributor add a case for their language
+# without touching test code.
+#
+# `today` is fixed at 2026-08-20 (a Thursday) in the test module.
+
+cases:
+  - id: mixed_language
+    note: >
+      No language-detection step: every locale's vocabulary runs against the
+      whole string, so a query may switch languages mid-sentence.
+    query: "west village 安静的 whisky bar, friday 8点, 两个人"
+    expect:
+      neighborhoods: [west_village]
+      party_size: 2
+      service_date: "2026-08-21"
+      start: "20:00"
+      tags_include: [whisky]
+      axes_below: { energy: 0.5 }
+
+  - id: chinese_only
+    query: "周五晚上想找个热闹的楼顶酒吧，四个人"
+    expect:
+      party_size: 4
+      service_date: "2026-08-21"
+      tags_include: [rooftop]
+      axes_above: { energy: 0.5 }
+
+  - id: english_only
+    query: "quiet dark cocktail bar for a date on saturday, two of us"
+    expect:
+      party_size: 2
+      service_date: "2026-08-22"
+      tags_include: [cocktails, date]
+      axes_below: { energy: 0.5, brightness: 0.5 }
+
+  - id: chinese_date_and_price
+    query: "9月14号想去个便宜点的清吧"
+    expect:
+      service_date: "2026-09-14"
+      price_max: 2
+      axes_below: { energy: 0.5 }
+
+  - id: english_range
+    query: "friday 7-9, somewhere lively with a view"
+    expect:
+      service_date: "2026-08-21"
+      start: "19:00"
+      end: "21:00"
+      axes_above: { energy: 0.5, view: 0.5 }
+
+  - id: walkin_intent
+    note: An explicit walk-in ask must relax the availability requirement.
+    query: "good dive bar tonight, no reservation needed"
+    expect:
+      service_date: "2026-08-20"
+      require_availability: false
+
+  - id: chinese_walkin
+    query: "今晚不用订的小酒馆"
+    expect:
+      service_date: "2026-08-20"
+      require_availability: false
+
+  - id: morning_override
+    note: Bar queries default to the evening; an explicit am must win.
+    query: "saturday at 10am, somewhere bright"
+    expect:
+      service_date: "2026-08-22"
+      start: "10:00"
+      axes_above: { brightness: 0.5 }
+
+# Party-size phrasings, checked in isolation.
+party_sizes:
+  "table for 6 people": 6
+  "party of 5": 5
+  "6位": 6
+  "三个人": 3
+  "just me tonight": 1
+  "两个人": 2
+  "99 people": null        # absurd counts are rejected, not clamped
+
+# Cue vocabulary that must survive word-boundary matching.
+boundary_cases:
+  # (text, axis, expected_high_hits) — "newest" must not match "new"
+  - text: "the newest renovation"
+    axis: novelty
+    high_hits: 0
+  - text: "a new spot"
+    axis: novelty
+    high_hits: 1
+  - text: "we saturate the market"
+    weekday: null
+  - text: "saturday works"
+    weekday: 5

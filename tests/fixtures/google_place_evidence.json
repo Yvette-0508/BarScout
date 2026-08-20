@@ -1,0 +1,51 @@
+{
+  "id": "ChIJexampleOverstory",
+  "rating": 4.6,
+  "userRatingCount": 1284,
+  "reservable": true,
+  "editorialSummary": {
+    "text": "Art Deco cocktail lounge on the 64th floor with a wraparound terrace."
+  },
+  "reviews": [
+    {
+      "name": "places/ChIJexampleOverstory/reviews/AbC123",
+      "rating": 5,
+      "publishTime": "2026-07-14T02:11:09Z",
+      "originalText": {
+        "text": "Booked six weeks out and still worth it. Dimly lit, the terrace view of the bridge is unreal, and the bartender walked us through the whole menu.",
+        "languageCode": "en"
+      },
+      "authorAttribution": { "displayName": "J. Rivera" }
+    },
+    {
+      "name": "places/ChIJexampleOverstory/reviews/DeF456",
+      "rating": 3,
+      "publishTime": "2026-06-02T23:40:00Z",
+      "text": {
+        "text": "Packed by nine and we could not hear each other. Drinks were well balanced though.",
+        "languageCode": "en"
+      },
+      "authorAttribution": { "displayName": "Local Guide Amy" }
+    },
+    {
+      "rating": 4,
+      "publishTime": "2026-05-19T01:05:00Z",
+      "originalText": { "text": "Great for a date, tucked away upstairs.", "languageCode": "en" }
+    }
+  ],
+  "photos": [
+    {
+      "name": "places/ChIJexampleOverstory/photos/pro-shot-1",
+      "widthPx": 4000,
+      "heightPx": 3000,
+      "authorAttributions": [{ "displayName": "Owner of Overstory" }]
+    },
+    {
+      "name": "places/ChIJexampleOverstory/photos/user-shot-1",
+      "widthPx": 1080,
+      "heightPx": 1440,
+      "authorAttributions": [{ "displayName": "J. Rivera" }]
+    },
+    { "widthPx": 800, "heightPx": 600, "authorAttributions": [] }
+  ]
+}

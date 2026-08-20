@@ -1,0 +1,141 @@
+# Chinese lexicon.
+#
+# Merged with en.yaml, so a query can mix languages: "west village 安静的
+# whisky bar, friday 8点" parses correctly without any language detection step.
+#
+# Substring matching is used rather than word-boundary matching, because Chinese
+# is not space-delimited. Keep cues long enough to avoid accidental hits — a
+# single common character will match far more than intended.
+
+locale: zh
+display_name: 中文
+
+axis_cues:
+  energy:
+    low: [安静, 清吧, 聊天, 低调, 不吵, 舒缓]
+    high: [热闹, 嗨, 气氛好, 吵, 蹦迪, 有活力]
+  intimacy:
+    low: [聚会, 一群人, 朋友聚, 团建]
+    high: [约会, 二人, 私密, 浪漫, 小情调]
+  formality:
+    low: [随意, 小酒馆, 苍蝇馆, 接地气]
+    high: [高级, 精致, 讲究, 正式, 有格调]
+  craft:
+    low: [啤酒, 简单]
+    high: [调酒, 精调, 鸡尾酒, 手作]
+  novelty:
+    low: [经典, 老店, 老字号, 传统]
+    high: [新开, 创意, 有意思, 实验, 新奇]
+  brightness:
+    low: [昏暗, 暗调, 烛光, 氛围暗]
+    high: [明亮, 采光, 通透]
+  density:
+    low: [宽敞, 不挤, 空间大]
+    high: [拥挤, 人挤人, 太挤, 位子紧]
+  scene:
+    low: [街区, 本地, 老客, 小众]
+    high: [网红, 打卡, 出片, 排队, 潮]
+  view:
+    low: [地下, 没景观]
+    high: [景观, 楼顶, 天台, 天际线, 江景, 夜景]
+
+strong_cues:
+  energy:
+    "太吵": 0.90
+    "听不见": 0.95
+    "音乐太大": 0.95
+    "适合聊天": 0.15
+    "很安静": 0.10
+  density:
+    "很挤": 0.85
+    "人挤人": 0.95
+    "没位子": 0.85
+    "空间很大": 0.15
+  intimacy:
+    "适合约会": 0.90
+    "很浪漫": 0.85
+    "适合聚会": 0.15
+  scene:
+    "网红店": 0.90
+    "打卡": 0.85
+    "宝藏": 0.15
+    "小众": 0.20
+  craft:
+    "调酒师": 0.85
+    "酒单": 0.70
+    "很水": 0.10
+  brightness:
+    "很暗": 0.10
+    "烛光": 0.10
+  view:
+    "看夜景": 0.90
+    "落地窗": 0.80
+    "没有窗": 0.05
+
+tag_aliases:
+  cocktails: [调酒, 鸡尾酒]
+  natural_wine: [自然酒]
+  wine: [葡萄酒, 红酒, 酒馆]
+  whisky: [威士忌]
+  japanese_whisky: [日本威士忌]
+  sake: [清酒]
+  agave: [龙舌兰]
+  beer: [啤酒, 精酿]
+  rooftop: [楼顶, 天台, 屋顶]
+  patio: [露天, 户外]
+  garden: [花园]
+  basement: [地下]
+  booths: [包厢, 卡座]
+  bar_seats: [吧台]
+  live_music: [现场, 驻场]
+  fireplace: [壁炉]
+  food_program: [小吃, 吃的, 有餐]
+  late_night: [深夜, 夜宵]
+  walk_in_friendly: [不用订, 不用预约]
+  date: [约会]
+  group: [聚会, 一群]
+  solo: [一个人]
+  business: [商务, 谈事]
+  celebration: [庆祝, 纪念日]
+  pre_dinner: [饭前]
+  post_dinner: [饭后]
+
+weekdays:
+  monday: [周一, 星期一]
+  tuesday: [周二, 星期二]
+  wednesday: [周三, 星期三]
+  thursday: [周四, 星期四]
+  friday: [周五, 星期五]
+  saturday: [周六, 星期六]
+  sunday: [周日, 星期日, 周天]
+
+relative_days:
+  today: [今晚, 今天]
+  tomorrow: [明天, 明晚]
+
+party_words:
+  1: [一个人, 单独]
+  2: [两个人, 俩, 二人, 两位]
+  3: [三个人, 三位]
+  4: [四个人, 四位]
+  6: [六个人, 六位]
+
+approximate_markers: [左右, 前后, 大概]
+
+daytime_markers: [早上, 上午, 中午, 下午]
+
+cheap_markers: [便宜, 平价, 实惠]
+
+walkin_markers: [不用订, 不用预约, 直接去]
+
+patterns:
+  party_size:
+    - '(\d{1,2})\s*[人位]'
+  date_numeric:
+    - '(\d{1,2})月(\d{1,2})'
+  range_separators: ['至', '到']
+  hour_markers: ['点']
+  # Not needed: the hour marker follows the number in Chinese.
+  clock_prefixes: []
+  am_markers: []
+  sentence_terminators: '。！？'

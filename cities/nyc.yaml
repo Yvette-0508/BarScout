@@ -1,0 +1,69 @@
+# New York City configuration.
+#
+# Neighborhood boxes are approximate — they exist to tile the discovery sweep
+# and to give award-seeded venues a coarse location before a precise one is
+# resolved from Google Places. They are not authoritative boundaries.
+
+city: nyc
+timezone: America/New_York
+display_name: New York City
+
+# The window we score scarcity over. "Hot" is a property of prime time; a bar
+# with open tables on a Tuesday at 5pm tells you nothing.
+prime_window:
+  weekdays: [3, 4, 5]        # Thu, Fri, Sat (Mon=0)
+  start: "18:30"
+  end: "21:30"
+
+# Reference party size for cross-venue comparison. Availability is party-size
+# dependent, so scarcity features must be computed at a fixed size or they are
+# not comparable between venues.
+reference_party_size: 2
+
+# Known reservation drop times. This is the highest-value configuration in the
+# file: sampling densely around these moments is what lets us measure how fast
+# inventory is absorbed, which no public API will ever tell you.
+# `local_time` is in the city timezone. `lead_days` is how far ahead the release
+# is for — e.g. Resy-style venues open day D+30 at 10:00 local.
+drop_times:
+  - platform: resy
+    local_time: "09:00"
+    lead_days: 30
+  - platform: resy
+    local_time: "10:00"
+    lead_days: 30
+  - platform: resy
+    local_time: "12:00"
+    lead_days: 28
+  - platform: opentable
+    local_time: "09:00"
+    lead_days: 21
+
+neighborhoods:
+  west_village:
+    display_name: West Village
+    bbox: { south: 40.7290, west: -74.0110, north: 40.7400, east: -73.9970 }
+  east_village:
+    display_name: East Village
+    bbox: { south: 40.7220, west: -73.9930, north: 40.7330, east: -73.9740 }
+  lower_east_side:
+    display_name: Lower East Side
+    bbox: { south: 40.7110, west: -73.9930, north: 40.7230, east: -73.9800 }
+  flatiron:
+    display_name: Flatiron
+    bbox: { south: 40.7370, west: -73.9950, north: 40.7450, east: -73.9840 }
+  gramercy:
+    display_name: Gramercy
+    bbox: { south: 40.7320, west: -73.9900, north: 40.7420, east: -73.9770 }
+  financial_district:
+    display_name: Financial District
+    bbox: { south: 40.7020, west: -74.0170, north: 40.7130, east: -74.0000 }
+  williamsburg:
+    display_name: Williamsburg
+    bbox: { south: 40.7060, west: -73.9680, north: 40.7220, east: -73.9450 }
+  soho:
+    display_name: SoHo
+    bbox: { south: 40.7200, west: -74.0060, north: 40.7280, east: -73.9950 }
+  upper_east_side:
+    display_name: Upper East Side
+    bbox: { south: 40.7620, west: -73.9700, north: 40.7830, east: -73.9490 }

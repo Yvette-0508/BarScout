@@ -1,0 +1,40 @@
+# Manual entity-resolution overrides.
+#
+# Entity resolution is the least glamorous part of this system and reliably the
+# biggest source of bad data. Automatic matching handles the bulk; this file
+# handles the tail, and that split is deliberate.
+#
+# Chasing the last few percent with cleverer string metrics produces confident
+# WRONG merges, and a bad merge is far more damaging than an unmatched row: it
+# silently attributes one bar's reviews and availability to another, and nothing
+# downstream can detect it. Fifteen minutes spent here beats any amount of
+# fuzzy-matching tuning.
+#
+# When the resolver logs "Ambiguous match for X", decide it here.
+
+# Map a normalised source name -> the canonical venue slug it belongs to.
+# Normalised means: lowercased, ASCII-folded, "&" -> "and", punctuation
+# stripped, leading "the/a/an" dropped, trailing "bar/lounge" dropped.
+aliases:
+  # sip and guzzle: sip-guzzle
+  # double chicken please back room: double-chicken-please
+
+# Venues that must never be merged, even at high similarity. Same name, genuinely
+# different businesses — the case automatic matching cannot get right.
+never_merge:
+  # - [bar-snack, snack-bar]
+
+# Corrections to reservation_model. Getting this wrong is costly in both
+# directions: a mislabelled walk-in bar sits forever in an availability pipeline
+# that can never produce a slot, and a mislabelled bookable one is hidden from
+# anyone filtering on availability.
+reservation_model:
+  # attaboy: walkin_only
+  # overstory: reservable
+
+# Reported seat counts, for capacity normalisation. Without these, "hardest to
+# book" quietly becomes "smallest room" — a twelve-seat counter sells out
+# structurally, every night, forever.
+capacity_seats:
+  # attaboy: 30
+  # overstory: 90

@@ -1,0 +1,21 @@
+# North America's 50 Best Bars 2026 — New York City entries.
+# Source: https://www.theworlds50best.com/bars/northamerica/
+#
+# `reservation_model` is a community-maintained hint, not gospel. Leave it
+# `unknown` rather than guessing: a wrong `reservable` silently drops a venue
+# into the availability pipeline where it will never produce a slot, and a wrong
+# `walkin_only` hides a bookable bar from the ranking. Corrections welcome.
+list_name,year,rank,name,neighborhood,reservation_model,note
+North America's 50 Best Bars,2026,1,Sip & Guzzle,west_village,hybrid,"Sip (basement) takes reservations; Guzzle upstairs is walk-in"
+North America's 50 Best Bars,2026,3,Bar Snack,east_village,unknown,
+North America's 50 Best Bars,2026,4,Schmuck,east_village,unknown,
+North America's 50 Best Bars,2026,9,Superbueno,east_village,unknown,
+North America's 50 Best Bars,2026,15,Clemente Bar,flatiron,reservable,"Above Eleven Madison Park"
+North America's 50 Best Bars,2026,23,Martiny's,gramercy,reservable,
+North America's 50 Best Bars,2026,31,Angel's Share,east_village,walkin_only,"No reservations; queue at the door"
+North America's 50 Best Bars,2026,33,Overstory,financial_district,reservable,"64th floor; sunset slots are the scarcest inventory in the city"
+North America's 50 Best Bars,2026,35,Double Chicken Please,lower_east_side,hybrid,"Front room walk-in only; Back Room bookable"
+North America's 50 Best Bars,2026,36,Bar Madonna,unknown,unknown,
+North America's 50 Best Bars,2026,37,Attaboy,lower_east_side,walkin_only,"No reservations, no menu; door list only"
+North America's 50 Best Bars,2026,40,Maison Premiere,williamsburg,hybrid,
+North America's 50 Best Bars,2026,45,Employees Only,west_village,hybrid,
